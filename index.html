@@ -16,7 +16,8 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:'Montserrat',sans-serif;background:linear-gradient(180deg,#2a0610 0%,#3d0a17 22%,#4a0d1a 50%,#3d0a17 78%,#2a0610 100%);color:var(--cream);line-height:1.75;overflow-x:hidden;font-weight:300}
+  body{font-family:'Montserrat',sans-serif;background:linear-gradient(180deg,#2a0610 0%,#3d0a17 22%,#4a0d1a 50%,#3d0a17 78%,#2a0610 100%);color:var(--cream);line-height:1.75;overflow-x:hidden;font-weight:300;position:relative}
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af6a' stroke-width='.7'%3E%3Cpath d='M40 0L48 32L80 40L48 48L40 80L32 48L0 40L32 32Z'/%3E%3Ccircle cx='40' cy='40' r='12'/%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Ccircle cx='80' cy='0' r='8'/%3E%3Ccircle cx='0' cy='80' r='8'/%3E%3Ccircle cx='80' cy='80' r='8'/%3E%3C/g%3E%3C/svg%3E");background-size:80px 80px}
   body.locked{overflow:hidden;height:100vh}
 
   .gold-text{background:var(--gold-grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -24,7 +25,10 @@
   .script{font-family:'Pinyon Script',cursive;font-weight:400}
   .cinzel{font-family:'Cinzel',serif;letter-spacing:4px;text-transform:uppercase}
 
-  section{padding:96px 24px;position:relative;text-align:center;overflow:hidden}
+  section{padding:72px 22px;position:relative;text-align:center;overflow:hidden}
+  section.light::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 50%,rgba(163,50,74,.16),transparent 72%);pointer-events:none;z-index:0}
+  section.dark::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(212,175,106,.07),transparent 72%);pointer-events:none;z-index:0}
+  section:not(#hero):not(#closing)::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(320px,70%);height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,106,.35),transparent);pointer-events:none}
   .wrap{max-width:760px;margin:0 auto;position:relative;z-index:2}
   section.dark,section.light{background:transparent;color:var(--cream)}
   section.dark p,section.light p{color:#ead7d1}
@@ -65,7 +69,7 @@
   .door.r{right:0;border-left:1px solid rgba(212,175,106,.55);background:radial-gradient(circle,rgba(212,175,106,.13) 1px,transparent 1.6px) 0 0/20px 20px,radial-gradient(ellipse at 0% 50%,#6b1427,#3d0a17 55%,#1f040b)}
   #cover.open .door.l{transform:translateX(-102%)}
   #cover.open .door.r{transform:translateX(102%)}
-  #cover .bgimg{position:absolute;inset:0;z-index:1;opacity:.42;mix-blend-mode:luminosity;background-position:center 75%;transition:opacity 1s}
+  #cover .bgimg{position:absolute;inset:0;z-index:1;opacity:.34;background-position:center 48%;transition:opacity 1s;filter:saturate(.85) contrast(1.05)}
   #cover .bgimg:empty{display:none}
   #cover.open .bgimg,#cover.open .glow,#cover.open .sparkles{opacity:0;transition:opacity .8s}
   .glow{position:absolute;z-index:1;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,106,.22),transparent 65%);animation:breathe 5s ease-in-out infinite}
@@ -98,21 +102,28 @@
   .monogram::before{content:'';position:absolute;inset:5px;border:1px dashed rgba(212,175,106,.5);border-radius:50%;animation:spin 30s linear infinite}
 
   /* ===== HERO ===== */
-  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding-top:max(58px,8vh);padding-bottom:130px;color:var(--cream);background:var(--wine-900)}
-  #hero .bgimg{position:absolute;inset:0;opacity:.68;background-position:center 75%}
-  #hero .bgimg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,6,16,.62) 0%,rgba(74,13,26,.22) 48%,rgba(42,6,16,.25) 78%,var(--wine-900) 100%)}
-  #hero .names{font-family:'Pinyon Script',cursive;font-size:4.4rem;line-height:1.1;margin:8px 0}
+  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-top:42vh;padding-bottom:106px;color:var(--cream);background:var(--wine-900)}
+  #hero .bgimg{position:absolute;inset:0;opacity:.85;background-position:center 68%}
+  #hero .bgimg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,6,16,.38) 0%,rgba(42,6,16,.08) 30%,rgba(42,6,16,.82) 64%,var(--wine-900) 100%)}
+  #hero .hero-bismillah{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--gold-light);letter-spacing:1.5px;margin-bottom:6px;opacity:.9}
+  #hero .names{font-family:'Pinyon Script',cursive;font-size:4.4rem;line-height:1.1;margin:6px 0;text-shadow:0 4px 24px rgba(0,0,0,.6)}
   #hero .date{font-family:'Cinzel',serif;letter-spacing:6px;font-size:.95rem;color:var(--gold-light)}
   .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;width:100%;margin:22px auto 0}
-  .countdown div{background:rgba(42,6,16,.78);border:1px solid rgba(212,175,106,.5);border-radius:16px 16px 50px 50px;padding:12px 4px 16px}
+  .countdown div{background:rgba(42,6,16,.84);backdrop-filter:blur(6px);border:1px solid rgba(212,175,106,.5);border-radius:16px 16px 50px 50px;padding:12px 4px 16px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
   .countdown b{display:block;font-family:'Cinzel',serif;font-size:1.75rem;line-height:1.1;color:var(--gold-light);font-weight:400}
   .countdown span{font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase}
-  .scroll-hint{position:absolute;bottom:92px;left:50%;transform:translateX(-50%);z-index:2;width:24px;height:38px;border:1px solid var(--gold);border-radius:14px}
+  .scroll-hint{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);z-index:2;width:24px;height:38px;border:1px solid var(--gold);border-radius:14px}
   .scroll-hint::after{content:'';position:absolute;left:50%;top:7px;width:3px;height:8px;background:var(--gold);border-radius:2px;transform:translateX(-50%);animation:wheel 1.8s infinite}
   @keyframes wheel{0%{opacity:1;top:7px}100%{opacity:0;top:20px}}
 
   /* ===== AYAT ===== */
-  .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;line-height:1.8}
+  .quote-card{position:relative;max-width:660px;margin:0 auto;padding:34px 28px;border-radius:24px;background:linear-gradient(160deg,rgba(90,18,34,.55),rgba(42,6,16,.78));border:1px solid rgba(212,175,106,.38);box-shadow:0 20px 44px -16px rgba(0,0,0,.5)}
+  .quote-card .corner{width:40px;height:40px;opacity:.75}
+  .quote-card .corner.tl{top:10px;left:10px;transform:scaleY(-1)}
+  .quote-card .corner.tr{top:10px;right:10px;transform:scale(-1,-1)}
+  .quote-card .corner.bl{bottom:10px;left:10px}
+  .quote-card .corner.br{bottom:10px;right:10px;transform:scaleX(-1)}
+  .quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.22rem;line-height:1.85;position:relative;z-index:1}
   .quote b{display:block;margin-top:14px;font-style:normal;font-family:'Cinzel',serif;letter-spacing:3px;font-size:.85rem;color:var(--gold)}
 
   /* ===== MEMPELAI ===== */
@@ -139,38 +150,44 @@
   .event .addr{font-size:.82rem}
   .event .btn{margin-top:22px;font-size:.7rem;padding:10px 22px}
   .actions{margin-top:30px}
+  .event-note{margin:24px auto 0;max-width:520px;padding:14px 20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px dashed rgba(212,175,106,.32);font-size:.8rem;color:#ead7d1}
 
   /* ===== CERITA ===== */
-  .timeline{position:relative;max-width:600px;margin:0 auto}
+  .timeline{position:relative;max-width:640px;margin:0 auto}
   .timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1.5px;background:linear-gradient(180deg,transparent,var(--gold) 10%,var(--wine-500) 50%,var(--gold) 90%,transparent);transform:translateX(-50%)}
   .story{position:relative;width:50%;padding:0 28px 28px;text-align:right}
   .story:nth-child(even){margin-left:50%;text-align:left}
   .story::before{content:'';position:absolute;top:22px;right:-8px;width:15px;height:15px;transform:rotate(45deg);background:var(--wine-500);border:2px solid var(--gold);z-index:1}
   .story:nth-child(even)::before{right:auto;left:-8px}
-  .story-box{background:linear-gradient(160deg,rgba(90,18,34,.75),rgba(42,6,16,.85));border:1px solid rgba(212,175,106,.35);border-radius:18px;padding:16px 18px;box-shadow:0 12px 28px -14px rgba(0,0,0,.45)}
+  .story-box{background:linear-gradient(160deg,rgba(90,18,34,.75),rgba(42,6,16,.85));border:1px solid rgba(212,175,106,.35);border-radius:18px;padding:14px 16px 16px;box-shadow:0 12px 28px -14px rgba(0,0,0,.45)}
+  .story-img{width:100%;aspect-ratio:4/3;border-radius:12px;background-size:cover;background-position:center 62%;margin-bottom:12px;border:1px solid rgba(212,175,106,.28)}
   .story small{font-family:'Cinzel',serif;color:var(--gold);letter-spacing:3px;font-size:.72rem;font-weight:600}
   .story h4{font-family:'Pinyon Script',cursive;font-size:1.95rem;color:var(--gold-light);font-weight:400;line-height:1.25;margin:2px 0 4px}
   .story p{color:#ead7d1;font-size:.84rem;line-height:1.6}
 
   /* ===== GALERI ===== */
   .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .gallery .photo{border-radius:16px;aspect-ratio:3/4;background-position:center 40%;cursor:pointer;font-size:1.8rem;transition:transform .7s cubic-bezier(.16,1,.3,1),box-shadow .5s;border:1px solid rgba(212,175,106,.4);position:relative;box-shadow:0 12px 28px -12px rgba(0,0,0,.45)}
-  .gallery .photo::after{content:'';position:absolute;inset:0;border-radius:15px;background:linear-gradient(180deg,transparent 60%,rgba(42,6,16,.45));pointer-events:none}
+  .gallery .photo{border-radius:16px;aspect-ratio:3/4;background-position:center 28%;cursor:pointer;font-size:1.8rem;transition:transform .7s cubic-bezier(.16,1,.3,1),box-shadow .5s;border:1px solid rgba(212,175,106,.4);position:relative;box-shadow:0 12px 28px -12px rgba(0,0,0,.45)}
+  .gallery .photo::after{content:'';position:absolute;inset:0;border-radius:15px;background:linear-gradient(180deg,transparent 62%,rgba(42,6,16,.55));pointer-events:none}
   .gallery .photo:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 18px 36px -10px rgba(0,0,0,.55)}
-  #lightbox{position:fixed;inset:0;background:rgba(42,6,16,.95);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+  #lightbox{position:fixed;inset:0;background:rgba(28,4,11,.96);display:none;align-items:center;justify-content:center;z-index:200;padding:20px;gap:12px}
   #lightbox.show{display:flex}
-  #lightbox img{max-width:100%;max-height:90vh;border-radius:8px;border:1px solid var(--gold)}
+  #lightbox img{max-width:min(86vw,560px);max-height:84vh;border-radius:12px;border:1px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+  .lb-btn{width:42px;height:42px;border-radius:50%;border:1px solid rgba(212,175,106,.6);background:rgba(42,6,16,.85);color:var(--gold-light);font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.25s}
+  .lb-btn:hover{background:var(--gold);color:var(--wine-900)}
+  #lbClose{position:fixed;top:18px;right:18px;font-size:1.3rem}
+  #lbCount{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font-family:'Cinzel',serif;font-size:.78rem;letter-spacing:3px;color:var(--gold-light);background:rgba(42,6,16,.8);padding:5px 14px;border-radius:999px;border:1px solid rgba(212,175,106,.35)}
 
   /* ===== HADIAH ===== */
   .gifts{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
   .card{width:100%;max-width:360px;aspect-ratio:1.6;border-radius:18px;padding:22px 24px;text-align:left;color:var(--cream);background:linear-gradient(135deg,var(--wine-500),var(--wine-800) 70%);border:1px solid rgba(212,175,106,.5);box-shadow:0 18px 40px rgba(74,13,26,.35);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
   .card::before{content:'';position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid rgba(212,175,106,.2);right:-90px;top:-90px;box-shadow:0 0 0 30px rgba(212,175,106,.05)}
   .card .top{display:flex;justify-content:space-between;align-items:center}
-  .card .bank{font-family:'Cinzel',serif;font-weight:600;letter-spacing:3px;color:var(--gold-light)}
+  .card .bank-logo{display:block;width:120px;height:48px;object-fit:contain;padding:7px 10px;border-radius:8px;background:#fff;position:relative}
   .chip{width:42px;height:32px;border-radius:6px;background:var(--gold-grad);position:relative}
   .chip::after{content:'';position:absolute;inset:8px 12px;border:1px solid rgba(74,13,26,.35);border-radius:3px}
   .card .no{font-family:'Cinzel',serif;font-size:1.35rem;letter-spacing:3px}
-  .card .bottom{display:flex;justify-content:space-between;align-items:flex-end;font-size:.8rem}
+  .card .bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:.8rem}
   .card button{background:rgba(212,175,106,.15);color:var(--gold-light);border:1px solid var(--gold);padding:6px 14px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:.72rem;position:relative;z-index:1}
 
   /* ===== RSVP ===== */
@@ -189,10 +206,11 @@
   .wish small{font-size:.68rem;color:rgba(233,214,208,.55)}
 
   /* ===== PENUTUP ===== */
-  #closing{color:var(--cream);min-height:100vh;padding-bottom:130px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:transparent}
-  #closing .bgimg{position:absolute;inset:0;opacity:.6;background-position:center 75%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,black 24%,black 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,black 24%,black 82%,transparent 100%)}
-  #closing .bgimg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(107,20,39,.35),rgba(42,6,16,.75))}
+  #closing{color:var(--cream);min-height:105vh;padding-top:50vh;padding-bottom:114px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:transparent}
+  #closing .bgimg{position:absolute;inset:0;opacity:.75;background-position:center 58%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,black 16%,black 85%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,black 16%,black 85%,transparent 100%)}
+  #closing .bgimg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,6,16,.2) 0%,rgba(42,6,16,.08) 38%,rgba(42,6,16,.88) 64%,var(--wine-900) 100%)}
   #closing .names{font-family:'Pinyon Script',cursive;font-size:4rem;line-height:1.2;margin-top:6px}
+  .closing-seal{width:64px;height:64px;margin:22px auto 10px;border-radius:50%;border:1px solid rgba(212,175,106,.55);display:flex;align-items:center;justify-content:center;font-family:'Pinyon Script',cursive;font-size:1.7rem;color:var(--gold-light);background:rgba(42,6,16,.65);box-shadow:0 0 24px rgba(212,175,106,.2)}
 
   /* ===== NAV & MUSIK ===== */
   #nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(120px);z-index:90;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(42,6,16,.94);border:1px solid rgba(212,175,106,.4);transition:.6s;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 88px)}
@@ -245,7 +263,7 @@
   .event .icon{animation:swayIcon 5s ease-in-out infinite}
   .amp{animation:floatSlow 4.5s ease-in-out infinite}
   .person .arch{box-shadow:0 0 22px 2px rgba(212,175,106,.28),0 14px 34px rgba(74,13,26,.3)}
-  .person .photo{transition:transform .8s cubic-bezier(.2,.7,.2,1);background-position:center 45%}
+  .person .photo{transition:transform .8s cubic-bezier(.2,.7,.2,1);background-position:center 28%}
   .person:hover .photo{transform:scale(1.05)}
   .card::after{content:'';position:absolute;top:-30%;left:-90%;width:45%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:rotate(22deg);animation:sweep 6s ease-in-out infinite;pointer-events:none}
   .btn::after{animation:sweep 5s ease-in-out infinite}
@@ -260,7 +278,7 @@
     .gallery{grid-template-columns:repeat(3,1fr)}
   }
   @media(min-width:768px){
-    #hero .bgimg,#closing .bgimg{max-width:460px;margin:auto;background-color:transparent;background-size:cover;background-position:center bottom;transform-origin:center bottom;-webkit-mask-image:radial-gradient(ellipse 48% 52% at 50% 58%,black 28%,transparent 100%);mask-image:radial-gradient(ellipse 48% 52% at 50% 58%,black 28%,transparent 100%)}
+    #hero .bgimg,#closing .bgimg{max-width:520px;margin:auto;background-color:transparent;background-size:cover;background-position:center 66%;transform-origin:center center;-webkit-mask-image:radial-gradient(ellipse 68% 68% at 50% 42%,black 42%,transparent 100%);mask-image:radial-gradient(ellipse 68% 68% at 50% 42%,black 42%,transparent 100%)}
   }
   @media(max-width:679px){
     #couple{padding-inline:16px}
@@ -331,6 +349,7 @@
 <section id="hero">
   <div class="bgimg photo" data-photo="hero"></div>
   <div class="wrap">
+    <div class="hero-bismillah reveal">Bismillahirrahmanirrahim</div>
     <div class="eyebrow reveal">The Wedding of</div>
     <div class="names gold-text reveal" data-text="namaPendek"></div>
     <div class="date reveal" data-text="tanggalSingkat"></div>
@@ -345,10 +364,16 @@
 </section>
 
 <!-- ================= AYAT ================= -->
-<section class="dark" style="padding-top:60px">
+<section class="dark" style="padding-top:52px">
   <div class="wrap reveal">
-    <div class="ornament"><svg><use href="#orn"/></svg></div>
-    <p class="quote" id="quote"></p>
+    <div class="quote-card">
+      <svg class="corner tl"><use href="#corner"/></svg>
+      <svg class="corner tr"><use href="#corner"/></svg>
+      <svg class="corner bl"><use href="#corner"/></svg>
+      <svg class="corner br"><use href="#corner"/></svg>
+      <div class="ornament" style="margin-top:0;margin-bottom:22px"><svg><use href="#orn"/></svg></div>
+      <p class="quote" id="quote"></p>
+    </div>
   </div>
 </section>
 
@@ -371,6 +396,7 @@
     <div class="ornament"><svg><use href="#orn"/></svg></div>
     <div class="events" id="events"></div>
     <div class="actions reveal"><a class="btn gold" id="calBtn" target="_blank">📅 &nbsp;Simpan ke Kalender</a></div>
+    <div class="event-note reveal">Merupakan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir tepat waktu serta memberikan doa restu bagi kedua mempelai.</div>
   </div>
 </section>
 
@@ -430,7 +456,9 @@
   <div class="wrap">
     <p class="reveal" style="max-width:520px;margin:0 auto;font-size:.92rem;color:#e9d6d0">Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.</p>
     <div class="ornament reveal"><svg><use href="#orn"/></svg></div>
-    <div class="eyebrow reveal">Kami yang berbahagia</div>
+    <div class="eyebrow reveal">Wassalamu’alaikum Warahmatullahi Wabarakatuh</div>
+    <div class="closing-seal reveal" data-text="monogram"></div>
+    <div class="eyebrow reveal" style="margin-top:8px">Kami yang berbahagia</div>
     <div class="names gold-text reveal zoom" data-text="namaPendek"></div>
   </div>
 </section>
@@ -448,7 +476,13 @@
 <button id="musicBtn" title="Putar / Matikan musik" aria-label="Putar atau matikan musik"></button>
 <div id="musicHint">Ketuk untuk matikan musik ↓</div>
 <div id="nowPlaying"></div>
-<div id="lightbox"><img alt="" /></div>
+<div id="lightbox">
+  <button class="lb-btn" id="lbPrev" aria-label="Foto sebelumnya">‹</button>
+  <img alt="" />
+  <button class="lb-btn" id="lbNext" aria-label="Foto berikutnya">›</button>
+  <button class="lb-btn" id="lbClose" aria-label="Tutup">×</button>
+  <div id="lbCount"></div>
+</div>
 <div id="toast"></div>
 
 <script>
@@ -456,15 +490,15 @@
    ✏️  EDIT DATA DI SINI SAJA — semua isi undangan diambil dari objek ini
    ===================================================================== */
 const DATA = {
-  // Urutan nama yang tampil di undangan (misal "Keny & Saiful")
-  namaTampil: ["Keny", "Saiful"],
+  // Urutan nama yang tampil di undangan (misal "Keni & Saiful")
+  namaTampil: ["Keni", "Saiful"],
 
   wanita: {
-    panggilan: "Keny",
-    namaLengkap: "Nining Keny Elsianingsih",
+    panggilan: "Keni",
+    namaLengkap: "Nining Keni Elsianingsih",
     anakKe: "Putri kedua dari",
     ortu: "Bpk. Udin (Saim) & Almh. Ibu Hanifah (Ipah)",
-    instagram: "",                        // contoh: "keny"
+    instagram: "",                        // contoh: "keni"
     foto: "foto/kenny.jpg"
   },
   pria: {
@@ -477,13 +511,13 @@ const DATA = {
   },
 
   // Tanggal & jam utama untuk countdown (format: YYYY-MM-DDTHH:MM:SS)
-  tanggalUtama: "2027-01-16T09:00:00",
+  tanggalUtama: "2027-01-16T08:00:00",
 
   acara: [
     {
       judul: "Akad Nikah", ikon: "ring",
       tanggal: "2027-01-16",
-      jam: "09.00 - 11.00 WIB",
+      jam: "08.00 - 11.00 WIB",
       tempat: "Kediaman Mempelai Wanita",
       alamat: "Jl. Pd. Cabe 1 No.68, RT.6/RW.7, Pd. Cabe Ilir, Kec. Pamulang, Kota Tangerang Selatan, Banten 15418",
       maps: "https://maps.app.goo.gl/M26GLgsUKk9nAo3EA"
@@ -502,13 +536,14 @@ const DATA = {
   sumberAyat: "QS. Ar-Rum : 21",
 
   cerita: [
-    { tahun: "28 . 11 . 2026", judul: "Pertemuan Keluarga", isi: "Langkah awal menuju hari bahagia kami dimulai saat kedua keluarga bertemu, saling mengenal, dan menyatukan niat baik." },
-    { tahun: "12 . 12 . 2026", judul: "Lamaran", isi: "Dengan restu kedua orang tua dan keluarga tercinta, kami mengikat janji dalam momen lamaran yang penuh syukur dan kebahagiaan." },
-    { tahun: "16 . 01 . 2027", judul: "Menikah", isi: "Atas izin Allah SWT, kami melangkah ke babak baru untuk saling menjaga dan menggapai ridho-Nya — kita lewati berdua, selamanya." }
+    { tahun: "28 . 11 . 2026", judul: "Pertemuan Keluarga", foto: "foto/galeri-1.jpg", pos: "center 72%", isi: "Langkah awal menuju hari bahagia kami dimulai saat kedua keluarga bertemu, saling mengenal, dan menyatukan niat baik." },
+    { tahun: "12 . 12 . 2026", judul: "Lamaran", foto: "foto/galeri-5.jpg", pos: "center 64%", isi: "Dengan restu kedua orang tua dan keluarga tercinta, kami mengikat janji dalam momen lamaran yang penuh syukur dan kebahagiaan." },
+    { tahun: "16 . 01 . 2027", judul: "Menikah", foto: "foto/galeri-6.jpg", pos: "center 56%", isi: "Atas izin Allah SWT, kami melangkah ke babak baru untuk saling menjaga dan menggapai ridho-Nya — kita lewati berdua, selamanya." }
   ],
 
   rekening: [
-    { bank: "Bank Contoh", nomor: "1234567890", atasNama: "Saiful" }
+    { bank: "Bank Aladin", nomor: "50730849982", atasNama: "Saiful Bahri", logo: "foto/bank-aladin.png" },
+    { bank: "SeaBank", nomor: "901956198074", atasNama: "Nining Keni Elsianingsih", logo: "foto/bank-seabank.svg" }
   ],
 
   // 💌 Link Google Apps Script untuk simpan RSVP & ucapan online (kosong = simpan lokal di browser)
@@ -521,7 +556,7 @@ const DATA = {
   // 📷 Foto: isi path-nya nanti (kosong = pakai placeholder burgundy)
   foto: {
     cover: "foto/cover.jpg",
-    hero: "foto/cover.jpg",
+    hero: "foto/hero.jpg",
     closing: "foto/closing.jpg",
     galeri: [
       "foto/galeri-1.jpg",
@@ -608,22 +643,39 @@ $("#events").innerHTML = DATA.acara.map(a => `
 
 /* ---------- Cerita ---------- */
 $("#timeline").innerHTML = DATA.cerita.map(c => `
-  <div class="story reveal"><div class="story-box"><small>${esc(c.tahun)}</small><h4>${esc(c.judul)}</h4><p>${esc(c.isi)}</p></div></div>`).join("");
+  <div class="story reveal"><div class="story-box">${c.foto ? `<div class="story-img" style="background-image:url('${esc(c.foto)}');${c.pos ? `background-position:${esc(c.pos)}` : ""}"></div>` : ""}<small>${esc(c.tahun)}</small><h4>${esc(c.judul)}</h4><p>${esc(c.isi)}</p></div></div>`).join("");
 
 /* ---------- Galeri ---------- */
+const galleryPhotos = DATA.foto.galeri.filter(Boolean);
+let lbIdx = 0;
+function openLightbox(i){
+  if (!galleryPhotos.length) return;
+  lbIdx = (i + galleryPhotos.length) % galleryPhotos.length;
+  $("#lightbox img").src = galleryPhotos[lbIdx];
+  $("#lbCount").textContent = `${lbIdx + 1} / ${galleryPhotos.length}`;
+  $("#lightbox").classList.add("show");
+}
 $("#gallery").innerHTML = DATA.foto.galeri.map(() => `<div class="photo reveal zoom"></div>`).join("");
 document.querySelectorAll("#gallery .photo").forEach((el, i) => {
   const src = DATA.foto.galeri[i];
   setPhoto(el, src, texts.monogram);
-  el.onclick = () => { if (!src) return; $("#lightbox img").src = src; $("#lightbox").classList.add("show"); };
+  el.onclick = () => { if (src) openLightbox(i); };
 });
-$("#lightbox").onclick = () => $("#lightbox").classList.remove("show");
-addEventListener("keydown", e => { if (e.key === "Escape") $("#lightbox").classList.remove("show"); });
+$("#lbPrev").onclick = e => { e.stopPropagation(); openLightbox(lbIdx - 1); };
+$("#lbNext").onclick = e => { e.stopPropagation(); openLightbox(lbIdx + 1); };
+$("#lbClose").onclick = () => $("#lightbox").classList.remove("show");
+$("#lightbox").onclick = e => { if (e.target === $("#lightbox")) $("#lightbox").classList.remove("show"); };
+addEventListener("keydown", e => {
+  if (!$("#lightbox").classList.contains("show")) return;
+  if (e.key === "Escape") $("#lightbox").classList.remove("show");
+  else if (e.key === "ArrowLeft") openLightbox(lbIdx - 1);
+  else if (e.key === "ArrowRight") openLightbox(lbIdx + 1);
+});
 
 /* ---------- Hadiah ---------- */
 $("#gifts").innerHTML = DATA.rekening.map(r => `
   <div class="card reveal">
-    <div class="top"><div class="bank">${esc(r.bank)}</div><div class="chip"></div></div>
+    <div class="top"><img class="bank-logo" src="${esc(r.logo)}" alt="${esc(r.bank)}"><div class="chip"></div></div>
     <div class="no">${esc(r.nomor).replace(/(\d{4})(?=\d)/g, "$1 ")}</div>
     <div class="bottom"><div>a.n. ${esc(r.atasNama)}</div><button data-copy="${esc(r.nomor)}">Salin</button></div>
   </div>`).join("");
@@ -701,6 +753,21 @@ music.onplay = music.onpause = updateBtn;
 music.onplaying = showTitle;
 music.onerror = () => toast("File lagu belum ada di folder musik/");
 updateBtn();
+
+// Matikan musik otomatis saat keluar dari browser/tab, dan lanjutkan lagi saat kembali (jika sebelumnya sedang diputar)
+let pausedByLeave = false;
+function stopMusicOnLeave(){
+  if (!music.paused) { pausedByLeave = true; music.pause(); }
+}
+function resumeMusicOnReturn(){
+  if (opened && pausedByLeave) { pausedByLeave = false; playMusic(); }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopMusicOnLeave();
+  else resumeMusicOnReturn();
+});
+addEventListener("pagehide", stopMusicOnLeave);
+addEventListener("pageshow", resumeMusicOnReturn);
 
 // Lagu & animasi mulai saat tombol "Buka Undangan" ditekan
 let opened = false;
@@ -813,12 +880,12 @@ addEventListener("scroll", () => {
     bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
     if (y < h * 1.2) {
       const p = Math.min(1, y / h);
-      if (innerWidth < 768) heroBg.style.backgroundPosition = `center calc(75% + ${y * 0.14}px)`;
+      if (innerWidth < 768) heroBg.style.backgroundPosition = `center calc(68% + ${y * 0.14}px)`;
       heroWrap.style.transform = `translate3d(0, ${y * 0.22}px, 0)`;
       heroWrap.style.opacity = String(Math.max(0, 1 - p * 1.15));
     }
     const cr = $("#closing").getBoundingClientRect();
-    if (innerWidth < 768 && cr.top < h && cr.bottom > 0) closeBg.style.backgroundPosition = `center calc(75% + ${cr.top * 0.08}px)`;
+    if (innerWidth < 768 && cr.top < h && cr.bottom > 0) closeBg.style.backgroundPosition = `center calc(66% + ${cr.top * 0.08}px)`;
   });
 }, { passive: true });
 </script>
