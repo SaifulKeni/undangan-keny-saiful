@@ -102,20 +102,23 @@
   .monogram::before{content:'';position:absolute;inset:5px;border:1px dashed rgba(212,175,106,.5);border-radius:50%;animation:spin 30s linear infinite}
 
   /* ===== HERO ===== */
-  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding-top:max(42px,5.5vh);padding-bottom:108px;color:var(--cream);background:var(--wine-900)}
-  #hero .wrap{width:100%;min-height:calc(100vh - 155px);display:flex;flex-direction:column;justify-content:space-between;align-items:center}
-  #hero .bgimg{position:absolute;inset:0;opacity:.88;background-position:center 68%}
-  #hero .bgimg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,6,16,.76) 0%,rgba(42,6,16,.28) 28%,rgba(42,6,16,.05) 48%,rgba(42,6,16,.74) 76%,var(--wine-900) 100%)}
-  #hero .hero-bismillah{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--gold-light);letter-spacing:1.5px;margin-bottom:4px;opacity:.95}
-  #hero .names{font-family:'Pinyon Script',cursive;font-size:4.4rem;line-height:1.1;margin:4px 0;text-shadow:0 4px 24px rgba(0,0,0,.65)}
-  #hero .date{font-family:'Cinzel',serif;letter-spacing:6px;font-size:.95rem;color:var(--gold-light);text-shadow:0 2px 12px rgba(0,0,0,.6)}
-  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;width:100%;margin:0 auto}
+  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding-top:max(34px,4.5vh);padding-bottom:130px;color:var(--cream);background:var(--wine-900)}
+  #hero .wrap{width:100%;display:flex;flex-direction:column;align-items:center}
+  #hero .bgimg{position:absolute;inset:0;opacity:.88;background-position:center 88%}
+  #hero .bgimg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,6,16,.84) 0%,rgba(42,6,16,.42) 34%,rgba(42,6,16,.06) 54%,rgba(42,6,16,.68) 84%,var(--wine-900) 100%)}
+  #hero .hero-bismillah{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.95rem;color:var(--gold-light);letter-spacing:1.5px;margin-bottom:2px;opacity:.95}
+  #hero .names{font-family:'Pinyon Script',cursive;font-size:4.1rem;line-height:1.08;margin:4px 0;text-shadow:0 4px 24px rgba(0,0,0,.65)}
+  #hero .date{font-family:'Cinzel',serif;letter-spacing:6px;font-size:.9rem;color:var(--gold-light);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;width:100%;margin:14px auto 0}
   .countdown div{background:rgba(42,6,16,.84);backdrop-filter:blur(6px);border:1px solid rgba(212,175,106,.5);border-radius:16px 16px 50px 50px;padding:12px 4px 16px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
   .countdown b{display:block;font-family:'Cinzel',serif;font-size:1.75rem;line-height:1.1;color:var(--gold-light);font-weight:400}
   .countdown span{font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase}
-  .scroll-hint{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);z-index:2;width:24px;height:38px;border:1px solid var(--gold);border-radius:14px}
-  .scroll-hint::after{content:'';position:absolute;left:50%;top:7px;width:3px;height:8px;background:var(--gold);border-radius:2px;transform:translateX(-50%);animation:wheel 1.8s infinite}
-  @keyframes wheel{0%{opacity:1;top:7px}100%{opacity:0;top:20px}}
+  .scroll-hint{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--gold-light);text-decoration:none;animation:scrollBob 1.8s ease-in-out infinite}
+  .scroll-hint .pill{width:22px;height:34px;border:1.5px solid var(--gold);border-radius:12px;position:relative;background:rgba(42,6,16,.55)}
+  .scroll-hint .pill::after{content:'';position:absolute;left:50%;top:6px;width:3px;height:7px;background:var(--gold-light);border-radius:2px;transform:translateX(-50%);animation:wheel 1.6s infinite}
+  .scroll-hint span{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:2.5px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  @keyframes scrollBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+  @keyframes wheel{0%{opacity:1;top:6px}100%{opacity:0;top:18px}}
 
   /* ===== AYAT ===== */
   .quote-card{position:relative;max-width:660px;margin:0 auto;padding:34px 28px;border-radius:24px;background:linear-gradient(160deg,rgba(90,18,34,.55),rgba(42,6,16,.78));border:1px solid rgba(212,175,106,.38);box-shadow:0 20px 44px -16px rgba(0,0,0,.5)}
@@ -363,7 +366,10 @@
       <div><b id="cd-s">0</b><span>Detik</span></div>
     </div>
   </div>
-  <div class="scroll-hint"></div>
+  <a href="#couple" class="scroll-hint" aria-label="Scroll ke bawah">
+    <div class="pill"></div>
+    <span>Scroll ke Bawah ↓</span>
+  </a>
 </section>
 
 <!-- ================= AYAT ================= -->
@@ -883,7 +889,7 @@ addEventListener("scroll", () => {
     bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
     if (y < h * 1.2) {
       const p = Math.min(1, y / h);
-      if (innerWidth < 768) heroBg.style.backgroundPosition = `center calc(68% + ${y * 0.14}px)`;
+      if (innerWidth < 768) heroBg.style.backgroundPosition = `center calc(88% + ${y * 0.14}px)`;
       heroWrap.style.transform = `translate3d(0, ${y * 0.22}px, 0)`;
       heroWrap.style.opacity = String(Math.max(0, 1 - p * 1.15));
     }
