@@ -69,7 +69,7 @@
   .door.r{right:0;border-left:1px solid rgba(212,175,106,.55);background:radial-gradient(circle,rgba(212,175,106,.13) 1px,transparent 1.6px) 0 0/20px 20px,radial-gradient(ellipse at 0% 50%,#6b1427,#3d0a17 55%,#1f040b)}
   #cover.open .door.l{transform:translateX(-102%)}
   #cover.open .door.r{transform:translateX(102%)}
-  #cover .bgimg{position:absolute;inset:0;z-index:1;opacity:.34;background-position:center 48%;transition:opacity 1s;filter:saturate(.85) contrast(1.05)}
+  #cover .bgimg{position:absolute;inset:0;z-index:1;opacity:.48;background-position:center 54%;transition:opacity 1s;filter:saturate(.95) contrast(1.05)}
   #cover .bgimg:empty{display:none}
   #cover.open .bgimg,#cover.open .glow,#cover.open .sparkles{opacity:0;transition:opacity .8s}
   .glow{position:absolute;z-index:1;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,106,.22),transparent 65%);animation:breathe 5s ease-in-out infinite}
@@ -79,7 +79,7 @@
   @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
   .cover-content{position:relative;z-index:3;width:100%;display:flex;justify-content:center;margin:auto;transition:opacity .9s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
   #cover.open .cover-content{opacity:0;transform:scale(1.1)}
-  .frame{position:relative;width:100%;max-width:410px;padding:28px 24px 32px;text-align:center;border:1px solid rgba(212,175,106,.6);outline:1px solid rgba(212,175,106,.3);outline-offset:8px;border-radius:220px 220px 18px 18px;background:linear-gradient(180deg,rgba(42,6,16,.84),rgba(42,6,16,.94));box-shadow:inset 0 0 60px rgba(212,175,106,.1),0 24px 60px rgba(0,0,0,.5)}
+  .frame{position:relative;width:100%;max-width:410px;padding:28px 24px 32px;text-align:center;border:1px solid rgba(212,175,106,.6);outline:1px solid rgba(212,175,106,.3);outline-offset:8px;border-radius:220px 220px 18px 18px;background:linear-gradient(180deg,rgba(42,6,16,.68),rgba(42,6,16,.86));box-shadow:inset 0 0 60px rgba(212,175,106,.1),0 24px 60px rgba(0,0,0,.5)}
   .orn-top{width:130px;height:40px;color:var(--gold);margin:0 auto -4px;display:block}
   .ring{width:124px;height:124px;margin:0 auto;position:relative}
   .ring svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 28s linear infinite}
@@ -564,16 +564,16 @@ const DATA = {
 
   // 📷 Foto: isi path-nya nanti (kosong = pakai placeholder burgundy)
   foto: {
-    cover: "foto/cover.jpg",
-    hero: "foto/hero.jpg",
-    closing: "foto/closing.jpg",
+    cover: "foto/cover.jpg?v=2",
+    hero: "foto/hero.jpg?v=2",
+    closing: "foto/closing.jpg?v=2",
     galeri: [
-      "foto/galeri-1.jpg",
-      "foto/galeri-2.jpg",
-      "foto/galeri-3.jpg",
-      "foto/galeri-4.jpg",
-      "foto/galeri-5.jpg",
-      "foto/galeri-6.jpg"
+      "foto/galeri-1.jpg?v=2",
+      "foto/galeri-2.jpg?v=2",
+      "foto/galeri-3.jpg?v=2",
+      "foto/galeri-4.jpg?v=2",
+      "foto/galeri-5.jpg?v=2",
+      "foto/galeri-6.jpg?v=2"
     ]
   }
 };
