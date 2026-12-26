@@ -102,13 +102,14 @@
   .monogram::before{content:'';position:absolute;inset:5px;border:1px dashed rgba(212,175,106,.5);border-radius:50%;animation:spin 30s linear infinite}
 
   /* ===== HERO ===== */
-  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-top:42vh;padding-bottom:106px;color:var(--cream);background:var(--wine-900)}
-  #hero .bgimg{position:absolute;inset:0;opacity:.85;background-position:center 68%}
-  #hero .bgimg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,6,16,.38) 0%,rgba(42,6,16,.08) 30%,rgba(42,6,16,.82) 64%,var(--wine-900) 100%)}
-  #hero .hero-bismillah{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--gold-light);letter-spacing:1.5px;margin-bottom:6px;opacity:.9}
-  #hero .names{font-family:'Pinyon Script',cursive;font-size:4.4rem;line-height:1.1;margin:6px 0;text-shadow:0 4px 24px rgba(0,0,0,.6)}
-  #hero .date{font-family:'Cinzel',serif;letter-spacing:6px;font-size:.95rem;color:var(--gold-light)}
-  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;width:100%;margin:22px auto 0}
+  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding-top:max(42px,5.5vh);padding-bottom:108px;color:var(--cream);background:var(--wine-900)}
+  #hero .wrap{width:100%;min-height:calc(100vh - 155px);display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+  #hero .bgimg{position:absolute;inset:0;opacity:.88;background-position:center 68%}
+  #hero .bgimg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,6,16,.76) 0%,rgba(42,6,16,.28) 28%,rgba(42,6,16,.05) 48%,rgba(42,6,16,.74) 76%,var(--wine-900) 100%)}
+  #hero .hero-bismillah{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--gold-light);letter-spacing:1.5px;margin-bottom:4px;opacity:.95}
+  #hero .names{font-family:'Pinyon Script',cursive;font-size:4.4rem;line-height:1.1;margin:4px 0;text-shadow:0 4px 24px rgba(0,0,0,.65)}
+  #hero .date{font-family:'Cinzel',serif;letter-spacing:6px;font-size:.95rem;color:var(--gold-light);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:340px;width:100%;margin:0 auto}
   .countdown div{background:rgba(42,6,16,.84);backdrop-filter:blur(6px);border:1px solid rgba(212,175,106,.5);border-radius:16px 16px 50px 50px;padding:12px 4px 16px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
   .countdown b{display:block;font-family:'Cinzel',serif;font-size:1.75rem;line-height:1.1;color:var(--gold-light);font-weight:400}
   .countdown span{font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase}
@@ -349,10 +350,12 @@
 <section id="hero">
   <div class="bgimg photo" data-photo="hero"></div>
   <div class="wrap">
-    <div class="hero-bismillah reveal">Bismillahirrahmanirrahim</div>
-    <div class="eyebrow reveal">The Wedding of</div>
-    <div class="names gold-text reveal" data-text="namaPendek"></div>
-    <div class="date reveal" data-text="tanggalSingkat"></div>
+    <div class="hero-top">
+      <div class="hero-bismillah reveal">Bismillahirrahmanirrahim</div>
+      <div class="eyebrow reveal">The Wedding of</div>
+      <div class="names gold-text reveal" data-text="namaPendek"></div>
+      <div class="date reveal" data-text="tanggalSingkat"></div>
+    </div>
     <div class="countdown reveal">
       <div><b id="cd-d">0</b><span>Hari</span></div>
       <div><b id="cd-h">0</b><span>Jam</span></div>
